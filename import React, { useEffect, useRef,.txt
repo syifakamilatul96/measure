@@ -1,0 +1,29 @@
+import React, { useEffect, useRef, useState } from "react";
+
+/*
+  AR Caliper WebAR React Component
+
+  - Uses <model-viewer> (https://github.com/google/model-viewer) to display a 3D caliper (jangka sorong) model with WebAR support.
+  - Features:
+    * Hotspots that explain parts + functions
+    * Slider to change overall scale
+    * Button to animate the sliding jaw (open / close)
+    * Menu to toggle parts highlighting
+    * AR viewing button (if the device supports it)
+
+  How to use:
+  1. Add <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script> to your index.html (or import via bundler).
+  2. Replace the `src` attribute of <model-viewer> with your caliper glTF/glb path (e.g. /models/caliper.glb).
+  3. Ensure your glTF uses named nodes for parts if you want the JS to move or highlight them. The example assumes nodes names like:
+     - "sliding_jaw" (the jaw that moves)
+     - "fixed_jaw"
+     - "vernier_scale"
+     - "main_beam"
+     If your model has different names, update the NODE_NAME_* constants below.
+  4. This component uses TailwindCSS for styling. If you don't use Tailwind, convert classes to your CSS.
+
+  Notes on AR:
+  - model-viewer provides AR for supported devices (AR Quick Look on iOS and Scene Viewer on Android) and WebXR on some browsers.
+  - For full WebXR immersive AR in browsers you may need an HTTPS host and that the device supports WebXR.
+
+  This file is self-contained as a React component. Drop
